@@ -65,7 +65,7 @@ def main():
 
     clf = load_model(path='models/model.pkl')
 
-    test_data = import_test_data(test_data_path='./data/interim/test_bow.csv')
+    test_data = import_test_data(test_data_path='./data/interim/test_tfidf.csv')
 
     y_test, y_pred, y_pred_proba = process_data(model=clf, test_data=test_data)
 

@@ -45,7 +45,7 @@ def save_model(model, path):
 def main():
     params = load_params('params.yaml')
 
-    train_df = import_data('data/interim/train_bow.csv')
+    train_df = import_data('data/interim/train_tfidf.csv')
 
     X_train, y_train = split_data(train_df)
 

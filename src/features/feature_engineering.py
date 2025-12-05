@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import yaml
 import os
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 def load_params(params_path):
 
@@ -40,7 +40,7 @@ def process_data(train_data, test_data):
 
 
 def load_model(max_features):
-    vectorizer = CountVectorizer(max_features=max_features)
+    vectorizer = TfidfVectorizer(max_features=max_features)
     return vectorizer    
 
 
@@ -68,9 +68,9 @@ def store_data(data_path, train_df, test_df):
 
     os.makedirs(data_path)   
 
-    train_df.to_csv(os.path.join(data_path, "train_bow.csv"))
+    train_df.to_csv(os.path.join(data_path, "train_tfidf.csv"))
 
-    test_df.to_csv(os.path.join(data_path, "test_bow.csv"))
+    test_df.to_csv(os.path.join(data_path, "test_tfidf.csv"))
 
 
 def main():
